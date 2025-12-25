@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <!-- Déclaration du type de caractères utilisés (accents, caractères spéciaux) -->
+    <meta charset="UTF-8">
+    
+    <!-- Rend le site responsive (adapté aux mobiles et tablettes) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Titre qui apparaît dans l'onglet du navigateur -->
+    <title>Sabaly Consulting | Structuration. Conseil. Impact.</title>
+    
+    <!-- Lien vers Bootstrap : framework CSS qui facilite la création de sites web -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Lien vers Font Awesome : bibliothèque d'icônes -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        /* ===================================
+           VARIABLES CSS (couleurs réutilisables)
+           =================================== */
+        :root {
+            --primary-color: #1a5490;      /* Bleu principal */
+            --secondary-color: #2c7ec4;    /* Bleu secondaire */
+            --accent-color: #f39c12;       /* Orange pour les accents */
+            --text-dark: #2c3e50;          /* Gris foncé pour le texte */
+            --text-light: #7f8c8d;         /* Gris clair pour le texte */
+            --bg-light: #f8f9fa;           /* Fond gris très clair */
+        }
+
+        /* ===================================
+           STYLES GÉNÉRAUX DU SITE
+           =================================== */
+        body {
+            /* Police de caractères du site */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* Couleur du texte par défaut */
+            color: var(--text-dark);
+            /* Hauteur des lignes pour une meilleure lisibilité */
+            line-height: 1.6;
+        }
+
+        /* ===================================
+           BARRE DE NAVIGATION (NAVBAR)
+           =================================== */
+        .navbar {
+            /* Couleur de fond blanche */
+            background-color: white;
+            /* Ombre portée sous la navbar */
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            /* Espacement intérieur haut/bas */
+            padding: 1rem 0;
+        }
+
+        /* Logo dans la navbar */
+        .navbar-brand img {
+            /* Hauteur du logo */
+            height: 50px;
+        }
+
+        /* Liens dans la navigation */
+        .nav-link {
+            /* Couleur du texte */
+            color: var(--text-dark);
+            /* Épaisseur du texte */
+            font-weight: 500;
+            /* Espacement gauche/droite */
+            margin: 0 0.5rem;
+            /* Animation douce lors du survol */
+            transition: color 0.3s;
+        }
+
+        /* Changement de couleur au survol des liens */
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+
+        /* Bouton principal (bleu) */
+        .btn-primary {
+            /* Couleur de fond */
+            background-color: var(--primary-color);
+            /* Couleur de la bordure */
+            border-color: var(--primary-color);
+            /* Espacement intérieur */
+            padding: 0.5rem 1.5rem;
+            /* Coins arrondis */
+            border-radius: 25px;
+        }
+
+        /* Effet au survol du bouton */
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+
+        /* ===================================
+           SECTION HERO (Bandeau d'accueil)
+           =================================== */
+        .hero {
+            /* Dégradé de couleurs du bleu foncé au bleu clair */
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            /* Texte en blanc */
+            color: white;
+            /* Espacement intérieur : haut, droite/gauche, bas */
+            padding: 120px 0 80px;
+            /* Marge en haut pour compenser la navbar fixe */
+            margin-top: 76px;
+        }
+
+        /* Titre principal du hero */
+        .hero h1 {
+            /* Taille du texte */
+            font-size: 3rem;
+            /* Épaisseur du texte (gras) */
+            font-weight: 700;
+            /* Espace en bas du titre */
+            margin-bottom: 1.5rem;
+        }
+
+        /* Paragraphe dans le hero */
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            /* Légère transparence */
+            opacity: 0.95;
+        }
+
+        /* Bouton clair (blanc) */
+        .btn-light {
+            padding: 0.75rem 2rem;
+            border-radius: 25px;
+            font-weight: 600;
+        }
+
+        /* ===================================
+           SECTION À PROPOS
+           =================================== */
+        .about-section {
+            /* Espacement intérieur haut et bas */
+            padding: 80px 0;
+            /* Fond blanc */
+            background-color: white;
+        }
+
+        /* Sous-titre orange au-dessus des titres de section */
+        .section-subtitle {
+            color: var(--accent-color);
+            font-weight: 600;
+            font-size: 0.95rem;
+            /* Transformation en majuscules */
+            text-transform: uppercase;
+            /* Espacement entre les lettres */
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Titre de section (grand) */
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 2rem;
+        }
+
+        /* Texte dans la section À propos */
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-light);
+        }
+
+        /* Carte de la fondatrice */
+        .founder-card {
+            /* Fond gris clair */
+            background-color: var(--bg-light);
+            /* Espacement intérieur */
+            padding: 2rem;
+            /* Coins arrondis */
+            border-radius: 10px;
+            /* Marge en haut */
+            margin-top: 3rem;
+        }
+
+        /* Photo de la fondatrice */
+        .founder-img {
+            /* Dimensions de l'image */
+            width: 150px;
+            height: 150px;
+            /* Forme circulaire */
+            border-radius: 50%;
+            /* Ajustement de l'image dans le cercle */
+            object-fit: cover;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Citation en italique */
+        .quote {
+            font-style: italic;
+            font-size: 1.15rem;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        /* Auteur de la citation */
+        .quote-author {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        /* ===================================
+           SECTION SERVICES
+           =================================== */
+        .services-section {
+            padding: 80px 0;
+            /* Fond gris clair */
+            background-color: var(--bg-light);
+        }
+
+        /* Carte de service individuelle */
+        .service-card {
+            /* Fond blanc */
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            /* Prend toute la hauteur disponible */
+            height: 100%;
+            /* Animation au survol : déplacement et ombre */
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            /* Ombre légère */
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        /* Effet au survol : carte qui se soulève */
+        .service-card:hover {
+            /* Déplacement vers le haut de 5px */
+            transform: translateY(-5px);
+            /* Ombre plus prononcée */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        /* Icône du service (carré avec dégradé) */
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            /* Dégradé de bleu */
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 10px;
+            /* Centrage de l'icône */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Icône Font Awesome en blanc */
+        .service-icon i {
+            color: white;
+            font-size: 1.75rem;
+        }
+
+        /* Titre du service */
+        .service-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        /* Description du service */
+        .service-card p {
+            color: var(--text-light);
+            margin-bottom: 0;
+        }
+
+        /* ===================================
+           SECTION MISSION & VISION
+           =================================== */
+        .mission-vision {
+            padding: 80px 0;
+            background-color: white;
+        }
+
+        /* Carte Mission/Vision */
+        .mv-card {
+            padding: 2.5rem;
+            border-radius: 10px;
+            height: 100%;
+        }
+
+        /* Carte Mission (fond bleu avec texte blanc) */
+        .mv-card.mission {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        /* Carte Vision (fond gris clair) */
+        .mv-card.vision {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        /* Titre dans les cartes Mission/Vision */
+        .mv-card h3 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        /* ===================================
+           SECTION PARTENAIRES
+           =================================== */
+        .partners-section {
+            padding: 80px 0;
+            background-color: var(--bg-light);
+        }
+
+        /* Conteneur de logo partenaire */
+        .partner-logo {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            /* Hauteur fixe */
+            height: 150px;
+            /* Centrage du logo */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* Animation au survol */
+            transition: transform 0.3s;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        /* Agrandissement au survol */
+        .partner-logo:hover {
+            transform: scale(1.05);
+        }
+
+        /* Image du logo partenaire */
+        .partner-logo img {
+            /* Largeur et hauteur maximales */
+            max-width: 100%;
+            max-height: 100px;
+            /* Ajustement de l'image sans déformation */
+            object-fit: contain;
+        }
+
+        /* ===================================
+           SECTION CONTACT
+           =================================== */
+        .contact-section {
+            padding: 80px 0;
+            background-color: white;
+        }
+
+        /* Encadré avec les informations de contact */
+        .contact-info {
+            background-color: var(--bg-light);
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        /* Titre dans l'encadré contact */
+        .contact-info h4 {
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Paragraphes avec icônes */
+        .contact-info p {
+            /* Alignement horizontal avec l'icône */
+            display: flex;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        /* Icônes dans les infos de contact */
+        .contact-info i {
+            color: var(--primary-color);
+            /* Espacement à droite de l'icône */
+            margin-right: 1rem;
+            margin-top: 0.25rem;
+        }
+
+        /* Champs de formulaire (input et textarea) */
+        .form-control, .form-select {
+            border-radius: 5px;
+            padding: 0.75rem;
+            /* Bordure grise */
+            border: 1px solid #ddd;
+        }
+
+        /* Effet au focus (quand on clique dans le champ) */
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            /* Ombre bleue autour du champ */
+            box-shadow: 0 0 0 0.2rem rgba(26, 84, 144, 0.15);
+        }
+
+        /* ===================================
+           FOOTER (Pied de page)
+           =================================== */
+        footer {
+            /* Fond gris foncé */
+            background-color: var(--text-dark);
+            /* Texte blanc */
+            color: white;
+            /* Espacement : 60px en haut, 20px en bas */
+            padding: 60px 0 20px;
+        }
+
+        /* Titre dans le footer */
+        .footer-title {
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Liste non numérotée dans le footer */
+        footer ul {
+            /* Supprime les puces */
+            list-style: none;
+            /* Supprime l'indentation */
+            padding: 0;
+        }
+
+        /* Éléments de liste */
+        footer ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        /* Liens dans le footer */
+        footer a {
+            /* Couleur blanche semi-transparente */
+            color: rgba(255,255,255,0.7);
+            /* Supprime le soulignement */
+            text-decoration: none;
+            /* Animation douce */
+            transition: color 0.3s;
+        }
+
+        /* Liens au survol : blanc opaque */
+        footer a:hover {
+            color: white;
+        }
+
+        /* Section copyright en bas du footer */
+        .copyright {
+            /* Bordure en haut */
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            margin-top: 3rem;
+            /* Centrage du texte */
+            text-align: center;
+            /* Couleur grise claire */
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* ===================================
+           RESPONSIVE (Adaptation mobile)
+           =================================== */
+        /* Pour les écrans de moins de 768px (mobiles) */
+        @media (max-width: 768px) {
+            /* Réduction de la taille du titre hero */
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            /* Réduction de la taille des titres de section */
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            /* Réduction de l'espacement du hero */
+            .hero {
+                padding: 80px 0 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===================================
+         BARRE DE NAVIGATION
+         =================================== -->
+    <!-- 
+        navbar : classe Bootstrap pour créer une barre de navigation
+        navbar-expand-lg : la navbar se replie sur mobile, s'étend sur grand écran
+        fixed-top : navbar fixée en haut de la page
+    -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <!-- Logo cliquable qui ramène à l'accueil -->
+            <a class="navbar-brand" href="#home">
+                <!-- Image du logo (remplacer par votre vrai logo) -->
+                <img src="https://via.placeholder.com/150x50/1a5490/ffffff?text=Sabaly+Consulting" alt="Sabaly Consulting">
+            </a>
+            
+            <!-- Bouton hamburger pour mobile (s'affiche uniquement sur petits écrans) -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <!-- Menu de navigation (collapse = se replie sur mobile) -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <!-- 
+                    navbar-nav : liste des liens de navigation
+                    ms-auto : pousse le menu vers la droite (margin-start: auto)
+                    align-items-center : alignement vertical au centre
+                -->
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#home">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">À propos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#programmes">Programmes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#references">References</a></li>
+                    <!-- Bouton "Faire appel" avec style différent -->
+                    <li class="nav-item"><a class="btn btn-primary" href="#contact">Faire appel</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===================================
+         SECTION HERO (Bandeau d'accueil)
+         =================================== -->
+    <section class="hero" id="home">
+        <div class="container">
+            <!-- 
+                row : ligne Bootstrap
+                align-items-center : alignement vertical au centre
+            -->
+            <div class="row align-items-center">
+                <!-- col-lg-8 : prend 8 colonnes sur 12 sur grand écran -->
+                <div class="col-lg-8">
+                    <!-- Titre principal -->
+                    <h1>Boostez votre performance avec Sabaly Consulting</h1>
+                    <!-- Sous-titre -->
+                    <p>Nous vous accompagnons dans vos projets de transformation.</p>
+                    <!-- Bouton d'appel à l'action -->
+                    <a href="#contact" class="btn btn-light btn-lg">Contactez-nous</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================
+         SECTION À PROPOS
+         =================================== -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="row">
+                <!-- Colonne de gauche : texte -->
+                <!-- 
+                    col-lg-6 : 6 colonnes sur grand écran (50% de largeur)
+                    mb-4 mb-lg-0 : marge en bas sur mobile, pas de marge sur grand écran
+                -->
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <!-- Petit titre orange -->
+                    <p class="section-subtitle">À propos de Sabaly Consulting</p>
+                    <!-- Grand titre de section -->
+                    <h2 class="section-title">Une histoire de vision d'engagement et de rigueur</h2>
+                    <!-- Texte de présentation -->
+                    <div class="about-text">
+                        <p>Fondée par <strong>Merry D. Niang</strong>, experte-comptable certifiée (CPA), Sabaly Consulting accompagne les <strong>PMEs</strong>, <strong>start-ups</strong> et <strong>ONG africaines</strong> dans leur structuration et leur croissance.</p>
+                        
+                        <p>Notre approche allie <strong>exigence professionnelle</strong>, <strong>proximité humaine</strong> et <strong>compréhension des réalités locales</strong>. Notre ambition : créer un pont entre <strong>vision stratégique</strong> et <strong>capacité opérationnelle</strong> pour transformer les ambitions en <strong>résultats durables</strong>.</p>
+                        
+                        <p>Nous intervenons auprès d'<strong>entrepreneurs</strong>, de <strong>ministères</strong>, d'<strong>instituts de recherche</strong> ou de <strong>bailleurs internationaux</strong>, toujours avec la même rigueur, le même sens du détail, et la même passion.</p>
+                    </div>
+                </div>
+                
+                <!-- Colonne de droite : carte de la fondatrice -->
+                <div class="col-lg-6">
+                    <div class="founder-card text-center">
+                        <!-- Téléphone avec icône -->
+                        <p>
+                            <i class="fas fa-phone"></i>
+                            <span>+221 78 638 29 52</span>
+                        </p>
+                        <!-- Email avec icône -->
+                        <p>
+                            <i class="fas fa-envelope"></i>
+                            <span>info@sabalyconsulting.com</span>
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Colonne de droite : formulaire de contact -->
+                <div class="col-lg-6">
+                    <h2 class="section-title mb-4">Contactez-nous</h2>
+                    <!-- 
+                        Formulaire HTML de base
+                        Note : sans JavaScript, le formulaire ne peut pas envoyer de données
+                        Il faudra ajouter un script PHP ou autre pour traiter les données
+                    -->
+                    <form>
+                        <!-- Champ Nom -->
+                        <div class="mb-3">
+                            <!-- 
+                                form-control : classe Bootstrap pour styliser les champs
+                                placeholder : texte qui apparaît dans le champ vide
+                            -->
+                            <input type="text" class="form-control" placeholder="Nom">
+                        </div>
+                        
+                        <!-- Champ Email -->
+                        <div class="mb-3">
+                            <input type="email" class="form-control" placeholder="Email">
+                        </div>
+                        
+                        <!-- Champ Message -->
+                        <div class="mb-3">
+                            <!-- 
+                                textarea : champ de texte multiligne
+                                rows="5" : 5 lignes de hauteur
+                            -->
+                            <textarea class="form-control" rows="5" placeholder="Message"></textarea>
+                        </div>
+                        
+                        <!-- Bouton d'envoi -->
+                        <button type="submit" class="btn btn-primary btn-lg">Envoyer le message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================
+         FOOTER (Pied de page)
+         =================================== -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <!-- Colonne 1 : À propos de Sabaly Consulting -->
+                <!-- 
+                    col-lg-3 : 3 colonnes sur grand écran (4 colonnes au total)
+                    mb-4 mb-lg-0 : marge en bas sur mobile, pas de marge sur grand écran
+                -->
+                <div class="col-lg-3 mb-4 mb-lg-0">
+                    <h4 class="footer-title">Sabaly Consulting</h4>
+                    <p>Cabinet de conseil sénégalais engagé aux côtés des PMEs, startups et ONG pour construire des structures solides, efficaces et résilientes.</p>
+                </div>
+                
+                <!-- Colonne 2 : Liens de navigation -->
+                <div class="col-lg-3 mb-4 mb-lg-0">
+                    <h4 class="footer-title">Navigation</h4>
+                    <!-- Liste de liens -->
+                    <ul>
+                        <li><a href="#home">Accueil</a></li>
+                        <li><a href="#about">À propos</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#programmes">Programmes</a></li>
+                        <li><a href="#references">Nos Partenaires</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Colonne 3 : Liste des services -->
+                <div class="col-lg-3 mb-4 mb-lg-0">
+                    <h4 class="footer-title">Services</h4>
+                    <ul>
+                        <li><a href="#">Conseil stratégique</a></li>
+                        <li><a href="#">Accompagnement PME</a></li>
+                        <li><a href="#">Formation</a></li>
+                        <li><a href="#">Coaching</a></li>
+                        <li><a href="#">Management de projets</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Colonne 4 : Informations de contact -->
+                <div class="col-lg-3 mb-4 mb-lg-0">
+                    <h4 class="footer-title">Contact</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> Immeuble Elysée, Cité Keur Gorgui, 4e étage<br>Dakar, Sénégal</p>
+                    <p><i class="fas fa-phone"></i> +221 78 638 29 52</p>
+                    <p><i class="fas fa-envelope"></i> info@sabalyconsulting.com</p>
+                </div>
+            </div>
+            
+            <!-- Section copyright -->
+            <div class="copyright">
+                <p>© 2025 Sabaly Consulting. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================
+         SCRIPT BOOTSTRAP (nécessaire pour le menu mobile)
+         =================================== -->
+    <!-- 
+        Ce script permet au menu hamburger de fonctionner sur mobile
+        Il utilise JavaScript mais uniquement pour l'interaction du menu
+        C'est le minimum nécessaire pour un menu responsive
+    -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> Photo ronde de la fondatrice -->
+                        <img src="images/photodirectrice.webp" alt="Merry D. Niang" class="founder-img">
+                        <!-- Citation -->
+                        <p class="quote">"Chaque organisation mérite des fondations solides pour réaliser sa vision. Sabaly Consulting est née de cette conviction."</p>
+                        <!-- Auteur de la citation -->
+                        <p class="quote-author">– Merry D. Niang</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================
+         SECTION SERVICES (Nos Métiers)
+         =================================== -->
+    <section class="services-section" id="services">
+        <div class="container">
+            <!-- Titre centré -->
+            <div class="text-center mb-5">
+                <h2 class="section-title">Nos Métiers</h2>
+                <!-- 
+                    lead : classe Bootstrap pour un texte légèrement plus grand
+                    text-muted : couleur grise
+                -->
+                <p class="lead text-muted">Des services intégrés pour relever vos défis de structuration et de performance.</p>
+            </div>
+            
+            <!-- 
+                row : ligne de colonnes
+                g-4 : espacement (gutter) de 4 entre les colonnes
+            -->
+            <div class="row g-4">
+                <!-- Première carte de service -->
+                <!-- 
+                    col-lg-3 : 3 colonnes sur 12 (25% sur grand écran)
+                    col-md-6 : 6 colonnes sur 12 (50% sur écran moyen)
+                    Résultat : 4 cartes côte à côte sur grand écran, 2 sur tablette, 1 sur mobile
+                -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="service-card">
+                        <!-- Icône avec fond dégradé -->
+                        <div class="service-icon">
+                            <!-- Icône Font Awesome (graphique croissant) -->
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <!-- Titre du service -->
+                        <h3>Stratégie & Croissance</h3>
+                        <!-- Description du service -->
+                        <p>Plans stratégiques, business models, fusions/acquisitions, levées de fonds</p>
+                    </div>
+                </div>
+                
+                <!-- Deuxième carte de service -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <!-- Icône calculatrice -->
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <h3>Conseil Financier & Révision</h3>
+                        <p>Restructuration, révision comptable, retraitements SYSCOA/IFRS</p>
+                    </div>
+                </div>
+                
+                <!-- Troisième carte de service -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <!-- Icône presse-papiers avec coche -->
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <h3>Contrôle de Gestion</h3>
+                        <p>Budgets, reporting, tableaux de bord personnalisés de performance</p>
+                    </div>
+                </div>
+                
+                <!-- Quatrième carte de service -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <!-- Icône facture avec dollar -->
+                            <i class="fas fa-file-invoice-dollar"></i>
+                        </div>
+                        <h3>Comptabilité</h3>
+                        <p>Tenue comptable SYSCOA/IFRS/US GAAP, comptabilité analytique, externalisation</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bouton "Voir plus" centré -->
+            <div class="text-center mt-5">
+                <a href="#services" class="btn btn-primary btn-lg">Voir plus</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================
+         SECTION MISSION & VISION
+         =================================== -->
+    <section class="mission-vision" id="programmes">
+        <div class="container">
+            <!-- g-4 : espacement entre les colonnes -->
+            <div class="row g-4">
+                <!-- Carte Mission (fond bleu) -->
+                <div class="col-lg-6">
+                    <div class="mv-card mission">
+                        <h3>Notre Mission</h3>
+                        <p>Fournir des solutions stratégiques, financières et opérationnelles personnalisées, pour aider les organisations à renforcer leur efficacité, sécuriser leurs financements et créer un impact durable.</p>
+                    </div>
+                </div>
+                
+                <!-- Carte Vision (fond gris) -->
+                <div class="col-lg-6">
+                    <div class="mv-card vision">
+                        <h3>Notre Vision</h3>
+                        <p>Être un cabinet de référence en Afrique pour la structuration, la croissance et la professionnalisation des organisations à fort potentiel d'impact.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================
+         SECTION PARTENAIRES
+         =================================== -->
+    <section class="partners-section" id="references">
+        <div class="container">
+            <!-- Titre centré -->
+            <div class="text-center mb-5">
+                <h2 class="section-title">Nos Partenaires</h2>
+            </div>
+            
+            <div class="row g-4">
+                <!-- 6 logos de partenaires -->
+                <!-- 
+                    col-lg-2 : 2 colonnes (donc 6 logos par ligne sur grand écran)
+                    col-md-4 : 4 colonnes (donc 3 logos par ligne sur tablette)
+                    col-6 : 6 colonnes (donc 2 logos par ligne sur mobile)
+                -->
+                <div class="col-lg-2 col-md-4 col-6">
+                    <div class="partner-logo">
+                        <!-- Image placeholder (à remplacer par vos vrais logos) -->
+                        <img src="https://via.placeholder.com/150/cccccc/666666?text=Partner+1" alt="Partenaire 1">
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-4 col-6">
+                    <div class="partner-logo">
+                        <img src="https://via.placeholder.com/150/cccccc/666666?text=Partner+2" alt="Partenaire 2">
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-4 col-6">
+                    <div class="partner-logo">
+                        <img src="https://via.placeholder.com/150/cccccc/666666?text=Partner+3" alt="Partenaire 3">
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-4 col-6">
+                    <div class="partner-logo">
+                        <img src="https://via.placeholder.com/150/cccccc/666666?text=Partner+4" alt="Partenaire 4">
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-4 col-6">
+                    <div class="partner-logo">
+                        <img src="https://via.placeholder.com/150/cccccc/666666?text=Partner+5" alt="Partenaire 5">
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-4 col-6">
+                    <div class="partner-logo">
+                        <img src="https://via.placeholder.com/150/cccccc/666666?text=Partner+6" alt="Partenaire 6">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================
+         SECTION CONTACT
+         =================================== -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="row">
+                <!-- Colonne de gauche : informations de contact -->
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <div class="contact-info">
+                        <h4>Notre adresse</h4>
+                        <!-- Adresse avec icône -->
+                        <p>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Immeuble Elysée, Cité Keur Gorgui, 4e étage<br>Dakar, Sénégal</span>
+                        </p>
+                        <!--

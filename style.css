@@ -1,0 +1,327 @@
+
+       
+
+
+        /* test */
+
+        /* =========================
+   VARIABLES
+========================= */
+:root {
+    --primary-color: #0b1220;      /* Bleu nuit */
+    --secondary-color: #1b2a4e;    /* Bleu foncé */
+    --accent-color: #ff7a00;       /* Orange */
+    --highlight-blue: #4da3ff;     /* Bleu clair */
+    --text-dark: #0b1220;
+    --text-light: #9aa4b2;
+    --bg-light: #f5f7fa;
+}
+
+/* =========================
+   GLOBAL
+========================= */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+.navbar {
+    background: transparent;
+    padding: 1.2rem 0;
+    position: absolute;
+    width: 100%;
+    z-index: 10;
+}
+
+.navbar-brand img {
+    height: 50px;
+}
+
+.nav-link {
+    color: #ffffff !important;
+    font-weight: 500;
+    margin: 0 0.5rem;
+}
+
+.nav-link:hover {
+    color: var(--accent-color) !important;
+}
+
+.navbar .btn-primary {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    padding: 0.5rem 1.5rem;
+    border-radius: 30px;
+    font-weight: 600;
+}
+
+.navbar .btn-primary:hover {
+    background-color: #e96f00;
+    border-color: #e96f00;
+}
+
+/* =========================
+   HERO
+========================= */
+.hero {
+    background:
+        linear-gradient(
+            rgba(11,18,32,0.85),
+            rgba(11,18,32,0.85)
+        ),
+        url("images/hero-bg.jpg") center/cover no-repeat;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    color: white;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+}
+
+.hero h1 span {
+    color: var(--highlight-blue);
+}
+
+.hero p {
+    font-size: 1.3rem;
+    color: #d0d6e0;
+    margin-bottom: 2.5rem;
+}
+
+.hero p strong {
+    color: var(--accent-color);
+}
+
+.hero .btn-light {
+    background-color: var(--accent-color);
+    border: none;
+    color: white;
+    padding: 0.9rem 2.5rem;
+    border-radius: 30px;
+    font-weight: 600;
+}
+
+.hero .btn-light:hover {
+    background-color: #e96f00;
+}
+
+/* =========================
+   ABOUT
+========================= */
+.about-section {
+    padding: 80px 0;
+    background-color: white;
+}
+
+.section-subtitle {
+    color: var(--accent-color);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 2rem;
+}
+
+.about-text {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--text-light);
+}
+
+.founder-card {
+    background-color: var(--bg-light);
+    padding: 2rem;
+    border-radius: 12px;
+    margin-top: 3rem;
+    text-align: center;
+}
+
+.pdg {
+    width: 300px;
+    margin-bottom: 1.5rem;
+}
+
+.quote {
+    font-style: italic;
+    font-size: 1.1rem;
+}
+
+.quote-author {
+    color: var(--accent-color);
+    font-weight: 600;
+}
+
+/* =========================
+   SERVICES
+========================= */
+.services-section {
+    padding: 80px 0;
+    background-color: var(--bg-light);
+}
+
+.service-card {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    height: 100%;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.service-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--accent-color), #ff9a3c);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+.service-icon i {
+    color: white;
+    font-size: 1.7rem;
+}
+
+/* =========================
+   MISSION & VISION
+========================= */
+.mission-vision {
+    padding: 80px 0;
+    background-color: white;
+}
+
+.mv-card {
+    padding: 2.5rem;
+    border-radius: 12px;
+    height: 100%;
+}
+
+.mv-card.mission {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+}
+
+.mv-card.vision {
+    background-color: var(--bg-light);
+}
+
+  /* Partners Section */
+        .partners-section {
+            padding: 80px 0;
+            background-color: var(--bg-light);
+        }
+
+        .partner-logo {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .partner-logo:hover {
+            transform: scale(1.05);
+        }
+
+        .partner-logo img {
+            max-width: 100%;
+            max-height: 100px;
+            object-fit: contain;
+        }
+
+/* =========================
+   CONTACT
+========================= */
+.contact-section {
+    padding: 80px 0;
+    background-color: white;
+}
+
+.contact-info {
+    background-color: var(--bg-light);
+    padding: 2rem;
+    border-radius: 12px;
+}
+
+.contact-info i {
+    color: var(--accent-color);
+    margin-right: 1rem;
+}
+
+.form-control {
+    padding: 0.75rem;
+}
+
+.form-control:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 0.2rem rgba(255,122,0,0.15);
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+    background-color: var(--primary-color);
+    color: #d0d6e0;
+    padding: 60px 0 20px;
+}
+
+.footer-title {
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+footer a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: white;
+}
+
+.copyright {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 2rem;
+    margin-top: 3rem;
+    text-align: center;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+}
+
